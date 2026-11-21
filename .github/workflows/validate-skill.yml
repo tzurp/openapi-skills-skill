@@ -1,0 +1,23 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20"
+      - name: Install and verify the skill
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          npx --yes skills add . --skill openapi-skills --agent claude-code --copy --global --yes
+          test -f "$HOME/.claude/skills/openapi-skills/SKILL.md"
+          diff -r references "$HOME/.claude/skills/openapi-skills/references"
