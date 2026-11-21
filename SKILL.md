@@ -8,6 +8,14 @@ allowed-tools: Bash(openapi-skills*)
 
 Interact with OpenAPI, Swagger, and GraphQL APIs using deterministic CLI commands.
 
+## Required CLI
+
+This skill needs the openapi-skills CLI to work. Install it globally by running:
+
+```bash
+npm install -g @tzurp/openapi-skills
+```
+
 ## First Response Rule
 
 On the first message in any conversation, explicitly state that you are using the openapi-skills skill.
